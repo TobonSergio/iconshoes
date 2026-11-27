@@ -326,3 +326,656 @@ main.container {
   }
 
 }
+
+
+/* =========================================================
+   TOKENS DE DISEÑO
+   Cambia estos valores para cambiar la marca en toda la página.
+   ========================================================= */
+:root {
+  --ico-ink: #111111;
+  --ico-paper: #ffffff;
+  --ico-muted: #5c5c5c;          /* texto secundario: contraste AA sobre blanco */
+  --ico-accent: #15803d;         /* verde de compra: contraste AA con texto blanco */
+  --ico-accent-hover: #116a32;
+  --ico-whatsapp: #25d366;       /* acento de marca (iconos, contador) */
+  --ico-focus: #25d366;          /* color del anillo de foco del teclado */
+  --ico-radius: 10px;
+  --ico-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
+
+/* Enlace para saltar directo a los productos (visible solo con teclado) */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 2000;
+  padding: 8px 14px;
+  background: var(--ico-paper);
+  color: var(--ico-ink);
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Anillo de foco visible para navegación por teclado */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ico-focus);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   BOTONES DE TIENDA
+   Clases propias (no usan .btn) para que el verde global de .btn no las afecte.
+   ========================================================= */
+.btn-buy {
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ico-paper);
+  background-color: var(--ico-accent);
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.btn-buy:hover {
+  color: var(--ico-paper);
+  background-color: var(--ico-accent-hover);
+  transform: translateY(-1px);
+}
+.btn-buy-block {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+}
+
+.btn-add {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ico-paper);
+  background-color: var(--ico-ink);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.btn-add:hover {
+  background-color: #333333;
+  transform: translateY(-1px);
+}
+.btn-add.is-added {
+  background-color: var(--ico-accent);
+}
+
+/* =========================================================
+   TARJETA DE PRODUCTO: talla y acciones
+   ========================================================= */
+.size-label {
+  margin-top: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ico-muted);
+}
+
+.size-select {
+  max-width: 200px;
+  font-size: 14px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* =========================================================
+   BARRA DE BENEFICIOS
+   ========================================================= */
+.trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 40px;
+  padding: 20px 16px;
+  background: var(--ico-ink);
+  color: var(--ico-paper);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.trust-strip div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trust-strip i {
+  font-size: 1.2rem;
+  color: var(--ico-whatsapp);
+}
+
+.no-results {
+  padding: 20px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   CARRITO: botón de la barra y contador
+   ========================================================= */
+.cart-toggle {
+  position: relative;
+  padding: 6px 8px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ico-paper);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.cart-toggle:hover {
+  color: var(--ico-whatsapp);
+}
+
+.cart-count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background-color: var(--ico-whatsapp);
+  color: var(--ico-ink);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+.cart-count.is-empty {
+  display: none;
+}
+
+/* =========================================================
+   CARRITO: panel lateral
+   ========================================================= */
+.cart-list {
+  margin: 0;
+}
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+.cart-item img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+.cart-item-info h3 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cart-item-meta {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--ico-muted);
+}
+
+.cart-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.cart-qty button {
+  width: 28px;
+  height: 28px;
+  background: var(--ico-paper);
+  color: var(--ico-ink);
+  border: 1px solid var(--ico-ink);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cart-remove {
+  width: auto !important;
+  height: auto !important;
+  margin-left: auto;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  color: #b00020 !important;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.cart-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 2px solid var(--ico-ink);
+}
+
+/* =========================================================
+   RESPONSIVE: ajustes para móvil
+   ========================================================= */
+@media (max-width: 768px) {
+  .trust-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .size-select {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   CATEGORÍAS (inicio): título clicable
+   ========================================================= */
+.category-title-link {
+  color: #ffffff;
+  text-decoration: none;
+}
+.category-title-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   CATÁLOGO POR GÉNERO (hombre.html / mujer.html)
+   ========================================================= */
+.catalogo {
+  padding: 110px 20px 40px;      /* deja espacio para la barra fija */
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.catalogo-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.catalogo-header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  letter-spacing: 3px;
+  margin: 0;
+}
+.catalogo-kicker {
+  margin: 0 0 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ico-muted);
+}
+.catalogo-count {
+  margin: 8px 0 0;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--ico-muted);
+}
+
+.catalogo-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  padding: 16px;
+  margin-bottom: 28px;
+  background: #f5f5f5;
+  border-radius: var(--ico-radius);
+}
+.catalogo-filtros .filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 170px;
+  flex: 1 1 170px;
+}
+.catalogo-filtros label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ico-muted);
+}
+.filtro-acciones {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: 4px;
+}
+
+.link-plain {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--ico-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* En el catálogo las tarjetas ocupan su columna (la tarjeta del carrusel tiene ancho fijo) */
+.catalogo-grid .product-item {
+  min-width: 0;
+  max-width: none;
+  width: auto;
+}
+.catalogo-grid .product-item img {
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+.catalogo-empty {
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* =========================================================
+   TARJETA: etiquetas de estado, galería y estado agotado
+   ========================================================= */
+.product-item {
+  position: relative;
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ico-paper);
+  background: var(--ico-ink);
+  border-radius: 4px;
+}
+.product-badge.badge-nuevo {
+  background: var(--ico-accent);
+}
+.product-badge.badge-ultimas {
+  background: #b45309;             /* ámbar oscuro: contraste AA con blanco */
+}
+.product-badge.badge-agotado {
+  background: #6b7280;
+}
+
+.btn-add:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+.size-select:disabled {
+  opacity: 0.6;
+}
+
+.btn-gallery {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ico-ink);
+  background: var(--ico-paper);
+  border: 1px solid var(--ico-ink);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-gallery:hover {
+  background: #eeeeee;
+}
+
+/* Galería: zoom */
+.zoom-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ico-radius);
+  background: #f5f5f5;
+  cursor: zoom-in;
+}
+.zoom-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+.zoom-box img.is-zoomed {
+  transform: scale(2);
+  cursor: zoom-out;
+}
+.zoom-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ico-muted);
+  text-align: center;
+}
+
+.galeria-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+.galeria-thumbs button {
+  flex: 0 0 72px;
+  height: 72px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+.galeria-thumbs button:focus-visible {
+  border-color: var(--ico-focus);
+}
+.galeria-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Guía de tallas */
+.size-guide {
+  margin-bottom: 8px;
+}
+.size-guide-note {
+  font-size: 13px;
+  color: var(--ico-muted);
+}
+
+/* =========================================================
+   RESPONSIVE: catálogo
+   ========================================================= */
+@media (max-width: 768px) {
+  .catalogo {
+    padding-top: 100px;
+  }
+  .catalogo-header h1 {
+    font-size: 2.4rem;
+  }
+  .catalogo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .catalogo-grid .product-item img {
+    height: 220px;
+  }
+  .catalogo-grid .product-item .product-item-content {
+    padding: 10px;
+  }
+  .catalogo-filtros .filtro {
+    min-width: 45%;
+    flex: 1 1 45%;
+  }
+  .catalogo-filtros {
+    padding: 12px;
+  }
+}
+
+/* =========================================================
+   MODO OSCURO
+   Bootstrap adapta sus componentes con data-bs-theme; aquí
+   se corrigen los colores fijos de los estilos del proyecto.
+   ========================================================= */
+:root {
+  --ico-surface: #f5f5f5;
+  --ico-card: #ffffff;
+  --ico-text: #111111;
+  --ico-border: #eeeeee;
+}
+
+html[data-theme="dark"] {
+  --ico-surface: #1e1e21;
+  --ico-card: #1b1b1e;
+  --ico-text: #f2f2f2;
+  --ico-border: #34343a;
+  --ico-muted: #b4b4ba;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: #121212;
+  color: var(--ico-text);
+}
+
+/* Tarjetas y catálogo */
+html[data-theme="dark"] .product-item {
+  background: var(--ico-card);
+  color: var(--ico-text);
+}
+html[data-theme="dark"] .product-item p,
+html[data-theme="dark"] .size-label {
+  color: var(--ico-muted);
+}
+html[data-theme="dark"] .btn-add {
+  background-color: #f2f2f2;
+  color: #111111;
+}
+html[data-theme="dark"] .btn-add:hover {
+  background-color: #d9d9d9;
+}
+html[data-theme="dark"] .btn-add:disabled {
+  background-color: #4b4b52;
+  color: #dddddd;
+}
+html[data-theme="dark"] .btn-gallery {
+  background: var(--ico-card);
+  color: var(--ico-text);
+  border-color: #f2f2f2;
+}
+html[data-theme="dark"] .btn-gallery:hover {
+  background: var(--ico-surface);
+}
+html[data-theme="dark"] .link-plain {
+  color: var(--ico-text);
+}
+html[data-theme="dark"] .catalogo-filtros {
+  background: var(--ico-surface);
+}
+html[data-theme="dark"] .catalogo-kicker,
+html[data-theme="dark"] .catalogo-count,
+html[data-theme="dark"] .zoom-hint,
+html[data-theme="dark"] .size-guide-note {
+  color: var(--ico-muted);
+}
+html[data-theme="dark"] .zoom-box {
+  background: var(--ico-surface);
+}
+
+/* Inicio */
+html[data-theme="dark"] .h3-categorias {
+  color: #ffffff;
+}
+html[data-theme="dark"] .div-container-categories {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/assets/imgCarrusel/pared.jpg');
+}
+html[data-theme="dark"] .view-all-btn,
+html[data-theme="dark"] .carousel-controls a.view-all-btn {
+  color: var(--ico-text);
+  border-color: var(--ico-text);
+}
+html[data-theme="dark"] .view-all-btn:hover {
+  background-color: var(--ico-surface);
+  color: var(--ico-text);
+}
+html[data-theme="dark"] .arrow-btn {
+  color: var(--ico-text);
+}
+html[data-theme="dark"] .footer {
+  color: var(--ico-muted);
+}
+html[data-theme="dark"] .footer p {
+  color: var(--ico-text);
+}
+html[data-theme="dark"] .trust-strip {
+  background: #000000;
+}
+
+/* Carrito */
+html[data-theme="dark"] .cart-item {
+  border-color: var(--ico-border);
+}
+html[data-theme="dark"] .cart-footer {
+  border-color: var(--ico-text);
+}
+html[data-theme="dark"] .cart-item-meta {
+  color: var(--ico-muted);
+}
+html[data-theme="dark"] .cart-qty button {
+  background: var(--ico-card);
+  color: var(--ico-text);
+  border-color: var(--ico-text);
+}
+
+/* Botón de tema: el icono cambia de color al pasar el mouse */
+.theme-toggle i {
+  font-size: 1.3rem;
+}

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TenisAPP</title>
+    <script src="theme.js"></script>
+    <title>IconShoes</title>
+    <link rel="icon" href="/assets/logo/logoIconShoes.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -15,14 +17,27 @@
     <link rel="stylesheet" href="/styles/style-footer.css">
 </head>
 <body>
+    <a class="skip-link" href="#productos-carrusel">Ir a los productos</a>
 <nav class="navbar navbar-expand-lg navbar-dark shadow-sm py-2 fixed-top">
 
     <div class="container position-relative">
 
         <!-- Logo -->
         <a class="logo-nav navbar-brand fw-bold" href="#">
-            <img class="logo-iconshoes" src="/assets/logo/logoIconShoes.png" alt="">
+            <img class="logo-iconshoes" src="/assets/logo/logoIconShoes.png" alt="IconShoes">
         </a>
+
+        <!-- Carrito: visible en móvil y escritorio -->
+        <button id="theme-toggle" class="cart-toggle theme-toggle ms-auto order-lg-last" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+                <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            </button>
+
+            <button id="cart-toggle" class="cart-toggle ms-2 order-lg-last" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel"
+                aria-label="Abrir carrito">
+            <i class="bi bi-bag" aria-hidden="true"></i>
+            <span id="cart-count" class="cart-count is-empty">0</span>
+        </button>
 
         <!-- Botón hamburguesa -->
         <button class="navbar-toggler" 
@@ -44,10 +59,10 @@
                     <a class="nav-link active" href="#">Inicio</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#div-container-categories">Hombre</a>
+                    <a class="nav-link" href="hombre.html">Hombre</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">Mujer</a>
+                    <a class="nav-link" href="mujer.html">Mujer</a>
                 </li>
             </ul>
 
@@ -55,7 +70,7 @@
             <form class="d-flex ms-auto mt-3 mt-lg-0" role="search">
                 <input class="form-control me-2"
                        type="search"
-                       placeholder="Buscar tenis..." />
+                       placeholder="Buscar tenis..." aria-label="Buscar tenis" />
                 <button class="btn btn-outline-light btn-sm"
                         type="submit">
                     Buscar
@@ -153,6 +168,13 @@
     </div>
 
 
+    <!-- Beneficios de compra (solo datos reales del sitio) -->
+    <section class="trust-strip" aria-label="Beneficios de compra">
+        <div><i class="bi bi-truck" aria-hidden="true"></i><span>Envíos a todo Colombia</span></div>
+        <div><i class="bi bi-whatsapp" aria-hidden="true"></i><span>Compra directa por WhatsApp</span></div>
+        <div><i class="bi bi-rulers" aria-hidden="true"></i><span>Tallas Euro en cada producto</span></div>
+    </section>
+
     <div id="div-container-categories" class="div-container-categories">
         <div class="nuestras-categorias">
             <h3 class="h3-categorias"><p class="p-categorias">nuestras</p>categorias</h3>
@@ -165,7 +187,7 @@
                 class="w-100 h-100 object-fit-cover"
                 alt="...">
                 <div class="card-overlay-text">
-                <h2>HOMBRE</h2>
+                <h2><a href="hombre.html" class="stretched-link category-title-link">HOMBRE</a></h2>
                 </div>
 
             </div>
@@ -175,7 +197,7 @@
                 class="w-100 h-100 object-fit-cover"
                 alt="...">
                 <div class="card-overlay-text">
-                <h2>MUJER</h2>
+                <h2><a href="mujer.html" class="stretched-link category-title-link">MUJER</a></h2>
                 </div>
             </div>
         </div>
@@ -187,22 +209,22 @@
             <div class="carousel-header">
                 <h4 class="carousel-title">SECCIÓN HOMBRES</h4>
                 <div class="carousel-controls">
-                    <a href="#" class="view-all-btn">Ver todo</a>
-                    <button class="prevBtn arrow-btn">&#10094;</button>
-                    <button class="nextBtn arrow-btn">&#10095;</button>
+                    <a href="hombre.html" class="view-all-btn">Ver todo</a>
+                    <button class="prevBtn arrow-btn" type="button" aria-label="Ver productos anteriores">&#10094;</button>
+                    <button class="nextBtn arrow-btn" type="button" aria-label="Ver más productos">&#10095;</button>
                 </div>
             </div>
             <div class="products-slider"></div>
         </div>
 
         <!-- Sección Mujeres -->
-        <div class="carousel-section">
+        <div class="carousel-section" id="seccion-mujeres">
             <div class="carousel-header">
                 <h4 class="carousel-title">SECCIÓN MUJERES</h4>
                 <div class="carousel-controls">
-                    <a href="#" class="view-all-btn">Ver todo</a>
-                    <button class="prevBtn arrow-btn">&#10094;</button>
-                    <button class="nextBtn arrow-btn">&#10095;</button>
+                    <a href="mujer.html" class="view-all-btn">Ver todo</a>
+                    <button class="prevBtn arrow-btn" type="button" aria-label="Ver productos anteriores">&#10094;</button>
+                    <button class="nextBtn arrow-btn" type="button" aria-label="Ver más productos">&#10095;</button>
                 </div>
             </div>
             <div class="products-slider"></div>
@@ -212,11 +234,31 @@
 
 
 
+    <!-- Carrito (panel lateral) -->
+    <aside class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel" aria-labelledby="cartPanelLabel">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title h5" id="cartPanelLabel">Tu carrito</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar carrito"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <p id="cart-empty">Tu carrito está vacío. Agrega tenis desde los productos.</p>
+            <ul id="cart-items" class="cart-list list-unstyled"></ul>
+            <div id="cart-footer" class="cart-footer" hidden>
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Total</span>
+                    <span id="cart-total">$0</span>
+                </div>
+                <a id="cart-checkout" class="btn-buy btn-buy-block" target="_blank" rel="noopener">Finalizar compra por WhatsApp</a>
+            </div>
+        </div>
+    </aside>
+
     <footer class="footer">
-        <p>Escríbenos por WhatsApp para comprar</p>
+        <p>Escríbenos por <a href="https://wa.me/573103071732" target="_blank" rel="noopener">WhatsApp</a> para comprar</p>
     </footer>
 
     <script src="products.js"></script>
+    <script src="tienda.js"></script>
     <script src="app.js"></script>
     <script src="buscador.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -1,42 +1,18 @@
-const WHATSAPP_NUMBER = "573103071732";
+// app.js
+// Llena los carruseles de productos y conecta sus flechas y el desplazamiento automático.
+// Requiere tienda.js (renderProductCard).
 
 document.querySelectorAll(".products-slider").forEach((slider, index) => {
+  // El primer carrusel es de hombres y el segundo de mujeres (mismo orden del HTML).
+  const isMen = index === 0;
+  const sectionProducts = isMen ? menProducts : womenProducts;
+  const label = isMen ? "Caballero" : "Dama";
 
-// Determinar productos según sección
-  const sectionProducts = index === 0 ? menProducts : womenProducts;
-
-  // 🔹 Crear cards
   sectionProducts.forEach(product => {
-
-    const card = document.createElement("div");
-    card.className = "product-item";
-
-    const message = encodeURIComponent(
-      `🔥 *Hola!* 👋` +
-      `Me interesa el tenis *${product.name}* 🏃‍♂️` +
-      `💰 Precio: *$${product.price.toLocaleString()}*` +
-      `👟 Talla: *${product.talla}*` +
-      `¿Está disponible? 🙏` +
-      `¡Gracias! 😊`
-    );
-    const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-
-    card.innerHTML = `
-      <img src="${product.image}" alt="${product.name}">
-      <div class="product-item-content">
-        <h5>${product.name}</h5>
-        <p>${product.talla}</p>
-        <span>$${product.price.toLocaleString()}</span>
-        <a href="${whatsappLink}" target="_blank" class="btn btn-success">
-          Comprar
-        </a>
-      </div>
-    `;
-
-    slider.appendChild(card);
+    slider.appendChild(renderProductCard(product, label));
   });
 
-  // 🔹 Controles (busca botones dentro del mismo bloque)
+  // Controles de la sección
   const container = slider.closest(".carousel-section");
   const nextBtn = container.querySelector(".nextBtn");
   const prevBtn = container.querySelector(".prevBtn");
@@ -62,14 +38,17 @@ document.querySelectorAll(".products-slider").forEach((slider, index) => {
   nextBtn?.addEventListener("click", scrollNext);
   prevBtn?.addEventListener("click", scrollPrev);
 
+  // Desplazamiento automático: se pausa cuando el mouse o el teclado están sobre el carrusel.
   let autoScroll = setInterval(scrollNext, 4000);
 
-  slider.addEventListener("mouseenter", () => {
+  const pause = () => clearInterval(autoScroll);
+  const resume = () => {
     clearInterval(autoScroll);
-  });
-
-  slider.addEventListener("mouseleave", () => {
     autoScroll = setInterval(scrollNext, 4000);
-  });
+  };
 
+  slider.addEventListener("mouseenter", pause);
+  slider.addEventListener("mouseleave", resume);
+  slider.addEventListener("focusin", pause);
+  slider.addEventListener("focusout", resume);
 });
